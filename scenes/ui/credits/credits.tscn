@@ -1,0 +1,83 @@
+[gd_scene load_steps=8 format=3 uid="uid://dlpj7wvky0hkf"]
+
+[ext_resource type="Script" path="res://scenes/ui/credits/credits.gd" id="1_yywy8"]
+[ext_resource type="Texture2D" uid="uid://cqax175xw8m71" path="res://assets/textures/ui/credits/credits_bg.png" id="2_1sv8x"]
+[ext_resource type="Texture2D" uid="uid://bi1sgi32eldfa" path="res://assets/textures/ui/icons/back_button.png" id="3_xeiti"]
+[ext_resource type="Texture2D" uid="uid://d10j1weqt8nkd" path="res://assets/textures/ui/credits/credits_panel_bg.png" id="4_303ml"]
+[ext_resource type="Texture2D" uid="uid://ebcabaj1jy4y" path="res://assets/textures/ui/buttons/back_pressed_btn.png" id="4_v3yie"]
+[ext_resource type="FontFile" uid="uid://oql8ac4i2mut" path="res://assets/fonts/berlin_sans_fb_demi_bold.ttf" id="6_fcuah"]
+[ext_resource type="PackedScene" uid="uid://dcrc4e6hpjj56" path="res://scenes/ui/credits/credits_contents.tscn" id="7_r61uk"]
+
+[node name="credits" type="Node"]
+script = ExtResource("1_yywy8")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1320.0
+offset_bottom = 744.0
+texture = ExtResource("2_1sv8x")
+expand_mode = 1
+
+[node name="TextureButton" type="TextureButton" parent="."]
+anchors_preset = -1
+anchor_left = 0.158295
+anchor_top = 0.172973
+anchor_right = 0.224505
+anchor_bottom = 0.290541
+offset_left = -1.52588e-05
+texture_normal = ExtResource("3_xeiti")
+texture_pressed = ExtResource("4_v3yie")
+stretch_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="TigmuQLbl_2x" type="Sprite2D" parent="."]
+position = Vector2(661, 380)
+scale = Vector2(0.562289, 0.497132)
+texture = ExtResource("4_303ml")
+
+[node name="RichTextLabel2" type="Label" parent="."]
+offset_left = 475.0
+offset_top = 211.0
+offset_right = 851.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(0.356863, 0.121569, 0.0313726, 1)
+theme_override_fonts/font = ExtResource("6_fcuah")
+theme_override_font_sizes/font_size = 22
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="RichTextLabel3" type="Label" parent="."]
+offset_left = 476.0
+offset_top = 237.0
+offset_right = 852.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(0.356863, 0.121569, 0.0313726, 1)
+theme_override_fonts/font = ExtResource("6_fcuah")
+theme_override_font_sizes/font_size = 22
+text = "BisdaKids: Duwa sa Pagpangita"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+modulate = Color(1, 0.977927, 0.964199, 1)
+custom_minimum_size = Vector2(500, 0)
+anchors_preset = -1
+anchor_left = 0.255708
+anchor_top = 0.172973
+anchor_right = 0.803653
+anchor_bottom = 0.940541
+offset_left = 77.9997
+offset_top = 147.0
+offset_right = -142.0
+offset_bottom = -171.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+follow_focus = true
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+
+[node name="VBoxContainer" parent="ScrollContainer" instance=ExtResource("7_r61uk")]
+layout_mode = 2
+alignment = 1
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

@@ -1,0 +1,193 @@
+[gd_scene load_steps=27 format=3 uid="uid://df6737sinoafr"]
+
+[ext_resource type="Script" path="res://scenes/ui/main_menu/main_menu.gd" id="1_jtkxk"]
+[ext_resource type="Script" path="res://scenes/ui/main_menu/modal_host.gd" id="2_2fmup"]
+[ext_resource type="PackedScene" uid="uid://d0prpdk8wyrbs" path="res://scenes/ui/dialogs/error_modal.tscn" id="3_atvqk"]
+[ext_resource type="Texture2D" uid="uid://o8emhxhdid6u" path="res://assets/textures/ui/icons/daily_task_icon.png" id="3_cnwvt"]
+[ext_resource type="Texture2D" uid="uid://7ci3hjklfbkk" path="res://assets/textures/ui/backgrounds/main_menu_background.png" id="4_85k4d"]
+[ext_resource type="Texture2D" uid="uid://2o2at716jkrn" path="res://assets/textures/ui/icons/settings_icon.png" id="4_qj5eq"]
+[ext_resource type="Theme" uid="uid://bot802emh10k0" path="res://themes/num_lbl.tres" id="5_d4jlv"]
+[ext_resource type="Texture2D" uid="uid://bi1u4u3asgvfd" path="res://assets/textures/ui/icons/store_icon.png" id="5_nlw81"]
+[ext_resource type="Texture2D" uid="uid://cieijs10jm2ga" path="res://assets/textures/ui/icons/box_lbl.png" id="6_dwh3p"]
+[ext_resource type="Texture2D" uid="uid://cgrxrjoupkik8" path="res://assets/textures/ui/icons/energy_icon.png" id="7_sprhj"]
+[ext_resource type="Texture2D" uid="uid://cwujrikbom8u6" path="res://assets/textures/ui/icons/coins_icon.png" id="8_11n2i"]
+[ext_resource type="Texture2D" uid="uid://dg40tm6js0xvh" path="res://assets/textures/ui/buttons/dailytask_pressed_btn.png" id="9_rloq8"]
+[ext_resource type="Texture2D" uid="uid://p1qbpks4oeyn" path="res://assets/textures/ui/icons/inventory_btn.png" id="10_42o32"]
+[ext_resource type="Texture2D" uid="uid://bkr71kauu0j4q" path="res://assets/textures/ui/icons/duwa_icon.png" id="10_l8wx2"]
+[ext_resource type="Texture2D" uid="uid://cfh0r0vt0h0v3" path="res://assets/textures/ui/buttons/shop_pressed_btn_1.png" id="10_pps7j"]
+[ext_resource type="Texture2D" uid="uid://nv6ictmthcto" path="res://assets/textures/ui/buttons/inventory_pressed_btn.png" id="13_0ke5v"]
+[ext_resource type="Texture2D" uid="uid://cabkpjjmujwfq" path="res://assets/textures/ui/buttons/settings_pressed_btn.png" id="13_6hqce"]
+[ext_resource type="Texture2D" uid="uid://gkrq2kpwaxy8" path="res://assets/textures/ui/icons/bisdakids_game_title.png" id="13_6r1g0"]
+[ext_resource type="Texture2D" uid="uid://mdl68dvlhvep" path="res://assets/textures/boss_stage/ui/duwa_pressed_btn.png" id="13_17ihm"]
+[ext_resource type="Texture2D" uid="uid://iksmgo1nrnw2" path="res://assets/textures/ui/icons/undang_icon.png" id="13_t0ps6"]
+[ext_resource type="Texture2D" uid="uid://1wyv518eak0k" path="res://assets/textures/ui/buttons/credits_btn.png" id="14_232pt"]
+[ext_resource type="Texture2D" uid="uid://b0viovrs0vwbi" path="res://assets/textures/ui/buttons/credits_pressed_btn.png" id="15_7nw5j"]
+[ext_resource type="Texture2D" uid="uid://bvd1tr5m5xs2w" path="res://assets/textures/ui/buttons/quit_pressed_btn.png" id="16_vrwmt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ebw4q"]
+texture = ExtResource("6_dwh3p")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plex3"]
+texture = ExtResource("7_sprhj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7pxcg"]
+texture = ExtResource("8_11n2i")
+
+[node name="MainMenu" type="Node"]
+script = ExtResource("1_jtkxk")
+
+[node name="Modal" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_2fmup")
+
+[node name="ErrorModal" parent="Modal" instance=ExtResource("3_atvqk")]
+visible = false
+
+[node name="Background" type="TextureRect" parent="."]
+offset_left = -57.0
+offset_top = -104.0
+offset_right = 1350.0
+offset_bottom = 752.0
+texture = ExtResource("4_85k4d")
+expand_mode = 1
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 0
+anchor_left = 0.0547945
+anchor_top = 0.0418919
+anchor_right = 0.35312
+anchor_bottom = 0.15
+theme_override_constants/separation = 70
+metadata/_edit_use_anchors_ = true
+
+[node name="energy_lbl" type="Label" parent="Control/HBoxContainer"]
+custom_minimum_size = Vector2(160, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_d4jlv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ebw4q")
+text = "143"
+horizontal_alignment = 1
+vertical_alignment = 1
+max_lines_visible = 1
+
+[node name="energyIcon" type="Label" parent="Control/HBoxContainer/energy_lbl"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.24375
+anchor_top = -0.15
+anchor_right = 0.2375
+anchor_bottom = 1.13333
+theme_override_styles/normal = SubResource("StyleBoxTexture_plex3")
+metadata/_edit_use_anchors_ = true
+
+[node name="Coin_lbl" type="Label" parent="Control/HBoxContainer"]
+custom_minimum_size = Vector2(160, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_d4jlv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ebw4q")
+text = "143"
+horizontal_alignment = 1
+vertical_alignment = 1
+max_lines_visible = 1
+
+[node name="CoinIcon" type="Label" parent="Control/HBoxContainer/Coin_lbl"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.24375
+anchor_top = -0.15
+anchor_right = 0.2375
+anchor_bottom = 1.13333
+theme_override_styles/normal = SubResource("StyleBoxTexture_7pxcg")
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 827.0
+offset_top = 32.0
+offset_right = 1280.0
+offset_bottom = 120.0
+theme_override_constants/separation = 35
+
+[node name="DailyTask" type="TextureButton" parent="Control/HBoxContainer2"]
+layout_mode = 2
+texture_normal = ExtResource("3_cnwvt")
+texture_pressed = ExtResource("9_rloq8")
+stretch_mode = 3
+
+[node name="Shop" type="TextureButton" parent="Control/HBoxContainer2"]
+layout_mode = 2
+texture_normal = ExtResource("5_nlw81")
+texture_pressed = ExtResource("10_pps7j")
+stretch_mode = 3
+
+[node name="Inventory" type="TextureButton" parent="Control/HBoxContainer2"]
+layout_mode = 2
+texture_normal = ExtResource("10_42o32")
+texture_pressed = ExtResource("13_0ke5v")
+stretch_mode = 3
+
+[node name="Settings" type="TextureButton" parent="Control/HBoxContainer2"]
+layout_mode = 2
+texture_normal = ExtResource("4_qj5eq")
+texture_pressed = ExtResource("13_6hqce")
+stretch_mode = 3
+
+[node name="Play" type="TextureButton" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.363775
+anchor_top = 0.659459
+anchor_right = 0.619483
+anchor_bottom = 0.833784
+offset_left = -3.05176e-05
+texture_normal = ExtResource("10_l8wx2")
+texture_pressed = ExtResource("13_17ihm")
+stretch_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 525.0
+offset_right = 1291.0
+offset_bottom = 645.0
+mouse_filter = 2
+theme_override_constants/separation = 835
+
+[node name="Credits" type="TextureButton" parent="Control/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+texture_normal = ExtResource("14_232pt")
+texture_pressed = ExtResource("15_7nw5j")
+stretch_mode = 3
+
+[node name="Quit" type="TextureButton" parent="Control/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+texture_normal = ExtResource("13_t0ps6")
+texture_pressed = ExtResource("16_vrwmt")
+stretch_mode = 3
+
+[node name="BisdakidsLogo" type="Sprite2D" parent="."]
+position = Vector2(672, 388)
+texture = ExtResource("13_6r1g0")
+
+[connection signal="child_exiting_tree" from="Modal" to="." method="_on_modal_child_exiting_tree"]
+[connection signal="pressed" from="Control/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Credits" to="." method="_on_credits_pressed"]

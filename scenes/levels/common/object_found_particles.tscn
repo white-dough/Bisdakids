@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7fneqgnwcbvb"]
+
+[ext_resource type="Texture2D" uid="uid://47xyqq6itj7j" path="res://assets/textures/effects/0001.png" id="1_spark"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_io25l"]
+blend_mode = 1
+
+[node name="ObjectFoundAnimation" type="Node2D"]
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_io25l")
+emitting = false
+amount = 20
+one_shot = true
+speed_scale = 3.5
+explosiveness = 0.73
+randomness = 0.52
+texture = ExtResource("1_spark")
+emission_shape = 1
+emission_sphere_radius = 102.17
+direction = Vector2(200, 100)
+spread = 180.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 44.98
+initial_velocity_max = 44.98
+hue_variation_min = 0.8
+hue_variation_max = 0.8

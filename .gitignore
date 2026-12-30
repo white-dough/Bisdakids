@@ -23,3 +23,23 @@ default_env.tres
 # Mono-specific ignores
 .mono/
 data_*/
+
+# Godot editor temp files
+*.tmp
+*.depren
+
+# Builds and signing keys
+build/
+builds/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# OS and local tool files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+.claude/

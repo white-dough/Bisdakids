@@ -1,0 +1,227 @@
+[gd_scene load_steps=23 format=3 uid="uid://rkl7kmdlj6xy"]
+
+[ext_resource type="FontFile" uid="uid://cj1ai2aqjg7ro" path="res://assets/fonts/mochiy_pop_one_regular.ttf" id="2_ftehs"]
+[ext_resource type="Texture2D" uid="uid://bue62yq5wvrma" path="res://assets/textures/boss_stage/drag_and_drop/ang.png" id="3_hpfw3"]
+[ext_resource type="Texture2D" uid="uid://dssja1fgo256k" path="res://assets/textures/boss_stage/drag_and_drop/stone2.png" id="5_46vq7"]
+[ext_resource type="Script" path="res://scenes/levels/boss_1/waves/drop_answer_slot.gd" id="5_xt7km"]
+[ext_resource type="Texture2D" uid="uid://b7y6d211v1svf" path="res://assets/textures/boss_stage/drag_and_drop/stone3_1.png" id="6_r6but"]
+[ext_resource type="Texture2D" uid="uid://0cvw2n6yj53b" path="res://assets/textures/boss_stage/drag_and_drop/stone4_1.png" id="7_06a3l"]
+[ext_resource type="Texture2D" uid="uid://pnsll7c3tudf" path="res://assets/textures/boss_stage/drag_and_drop/stone5_1.png" id="8_iedvy"]
+[ext_resource type="Script" path="res://scenes/levels/boss_1/waves/drag_answer.gd" id="9_3a80y"]
+[ext_resource type="Texture2D" uid="uid://ctkxcbl8dvye2" path="res://assets/textures/boss_stage/drag_and_drop/maria.png" id="9_6cc36"]
+[ext_resource type="Texture2D" uid="uid://cip5yvatkrxfp" path="res://assets/textures/boss_stage/drag_and_drop/hari.png" id="9_xn8l0"]
+[ext_resource type="Texture2D" uid="uid://daaqbjmp1r1jc" path="res://assets/textures/boss_stage/drag_and_drop/ikaw.png" id="10_ortwp"]
+[ext_resource type="Texture2D" uid="uid://c6wbo80xe4wiq" path="res://assets/textures/boss_stage/drag_and_drop/naglingkod.png" id="13_i634t"]
+[ext_resource type="Texture2D" uid="uid://k8g83at5o7ts" path="res://assets/textures/boss_stage/drag_and_drop/duwa.png" id="14_bff3p"]
+[ext_resource type="Texture2D" uid="uid://cb74ekajt12qw" path="res://assets/textures/boss_stage/drag_and_drop/dag_um.png" id="15_kppoa"]
+[ext_resource type="Texture2D" uid="uid://d1xnu4xrlnpa0" path="res://assets/textures/boss_stage/drag_and_drop/sa.png" id="16_e2hqr"]
+[ext_resource type="Texture2D" uid="uid://fnaeeod6r75h" path="res://assets/textures/boss_stage/drag_and_drop/maayo.png" id="17_hcbwp"]
+[ext_resource type="Texture2D" uid="uid://cfefsjxxi80gw" path="res://assets/textures/boss_stage/drag_and_drop/bukid.png" id="18_1rm0k"]
+[ext_resource type="Texture2D" uid="uid://52g0veo3b18" path="res://assets/textures/boss_stage/drag_and_drop/ngano.png" id="19_sxmra"]
+[ext_resource type="Texture2D" uid="uid://db4wujiilqlaq" path="res://assets/textures/boss_stage/drag_and_drop/trono.png" id="20_bmyqw"]
+[ext_resource type="Texture2D" uid="uid://deaw5y451h3pt" path="res://assets/textures/boss_stage/drag_and_drop/pagkaon.png" id="21_ofdoe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhdug"]
+bg_color = Color(0.639216, 0.541176, 0.819608, 0.329412)
+expand_margin_left = 20.0
+expand_margin_top = 10.0
+expand_margin_right = 20.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="Theme" id="Theme_eh1en"]
+Label/fonts/font = null
+Label/styles/normal = SubResource("StyleBoxFlat_hhdug")
+
+[node name="drag&drop" type="CanvasLayer"]
+
+[node name="Label" type="Label" parent="."]
+offset_left = 296.0
+offset_top = 160.0
+offset_right = 1232.0
+offset_bottom = 230.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_eh1en")
+theme_override_fonts/font = ExtResource("2_ftehs")
+theme_override_font_sizes/font_size = 20
+text = "Ibutang sa isig ka kahon ang mga  pulong  base sa angay na pagka sunod-sunod arun
+makahimo og saktong pulonganay."
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+anchors_preset = -1
+anchor_left = 0.21309
+anchor_top = 0.378378
+anchor_right = 0.95586
+anchor_bottom = 0.464865
+offset_top = 1.52588e-05
+offset_bottom = 3.05176e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+metadata/_edit_use_anchors_ = true
+
+[node name="AnswerFld1" type="TextureRect" parent="HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+texture = ExtResource("3_hpfw3")
+expand_mode = 1
+
+[node name="AnswerFld2" type="TextureRect" parent="HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+texture = ExtResource("5_46vq7")
+expand_mode = 1
+script = ExtResource("5_xt7km")
+
+[node name="AnswerFld3" type="TextureRect" parent="HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+texture = ExtResource("6_r6but")
+expand_mode = 1
+script = ExtResource("5_xt7km")
+
+[node name="AnswerFld4" type="TextureRect" parent="HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+texture = ExtResource("7_06a3l")
+expand_mode = 1
+script = ExtResource("5_xt7km")
+
+[node name="AnswerFld5" type="TextureRect" parent="HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+texture = ExtResource("8_iedvy")
+expand_mode = 1
+script = ExtResource("5_xt7km")
+
+[node name="GroupParent" type="Node2D" parent="."]
+
+[node name="AnswerFld2" type="Node2D" parent="GroupParent"]
+
+[node name="maria" type="TextureRect" parent="GroupParent/AnswerFld2"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 528.0
+offset_top = 416.0
+offset_right = 708.0
+offset_bottom = 480.0
+texture = ExtResource("9_6cc36")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="ikaw" type="TextureRect" parent="GroupParent/AnswerFld2"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 680.0
+offset_top = 528.0
+offset_right = 860.0
+offset_bottom = 592.0
+texture = ExtResource("10_ortwp")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="CorrectAnswer" type="TextureRect" parent="GroupParent/AnswerFld2"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 824.0
+offset_top = 416.0
+offset_right = 1004.0
+offset_bottom = 480.0
+texture = ExtResource("9_xn8l0")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="AnswerFld3" type="Node2D" parent="GroupParent"]
+visible = false
+
+[node name="CorrectAnswer" type="TextureRect" parent="GroupParent/AnswerFld3"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 528.0
+offset_top = 416.0
+offset_right = 708.0
+offset_bottom = 480.0
+texture = ExtResource("13_i634t")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="duwa" type="TextureRect" parent="GroupParent/AnswerFld3"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 680.0
+offset_top = 528.0
+offset_right = 860.0
+offset_bottom = 592.0
+texture = ExtResource("14_bff3p")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="dag-um" type="TextureRect" parent="GroupParent/AnswerFld3"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 824.0
+offset_top = 416.0
+offset_right = 1004.0
+offset_bottom = 480.0
+texture = ExtResource("15_kppoa")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="AnswerFld4" type="Node2D" parent="GroupParent"]
+visible = false
+
+[node name="CorrectAnswer" type="TextureRect" parent="GroupParent/AnswerFld4"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 528.0
+offset_top = 416.0
+offset_right = 708.0
+offset_bottom = 480.0
+texture = ExtResource("16_e2hqr")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="maayo" type="TextureRect" parent="GroupParent/AnswerFld4"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 680.0
+offset_top = 528.0
+offset_right = 860.0
+offset_bottom = 592.0
+texture = ExtResource("17_hcbwp")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="bukid" type="TextureRect" parent="GroupParent/AnswerFld4"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 824.0
+offset_top = 416.0
+offset_right = 1004.0
+offset_bottom = 480.0
+texture = ExtResource("18_1rm0k")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="AnswerFld5" type="Node2D" parent="GroupParent"]
+visible = false
+
+[node name="ngano" type="TextureRect" parent="GroupParent/AnswerFld5"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 528.0
+offset_top = 416.0
+offset_right = 708.0
+offset_bottom = 480.0
+texture = ExtResource("19_sxmra")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="CorrectAnswer" type="TextureRect" parent="GroupParent/AnswerFld5"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 680.0
+offset_top = 528.0
+offset_right = 860.0
+offset_bottom = 592.0
+texture = ExtResource("20_bmyqw")
+expand_mode = 1
+script = ExtResource("9_3a80y")
+
+[node name="pagkaon" type="TextureRect" parent="GroupParent/AnswerFld5"]
+custom_minimum_size = Vector2(180, 0)
+offset_left = 824.0
+offset_top = 416.0
+offset_right = 1004.0
+offset_bottom = 480.0
+texture = ExtResource("21_ofdoe")
+expand_mode = 1
+script = ExtResource("9_3a80y")

@@ -12,18 +12,18 @@ config_version=5
 
 config/name="Bisdakids"
 config/tags=PackedStringArray("capstone")
-run/main_scene="res://scenes/navigation/main_menu/main_menu.tscn"
+run/main_scene="res://scenes/ui/main_menu/main_menu.tscn"
 config/features=PackedStringArray("4.1", "Mobile")
 config/icon="res://logo.png"
 config/windows_native_icon="res://icon.ico"
 
 [autoload]
 
-PhpRequest="*res://phpbackend/php_request.gd"
-Game="*res://scenes/game_system/game.gd"
-BannerAds="*res://advertisment/BannerAds.gd"
-InterstitialAds="*res://advertisment/InterstitialAds.gd"
-Audio="*res://audio/nodes/Audio.tscn"
+PhpRequest="*res://autoloads/php_request.gd"
+Game="*res://autoloads/game.gd"
+BannerAds="*res://autoloads/banner_ads.gd"
+InterstitialAds="*res://autoloads/interstitial_ads.gd"
+Audio="*res://autoloads/audio.tscn"
 
 [display]
 
@@ -63,6 +63,5 @@ pointing/emulate_touch_from_mouse=true
 
 [rendering]
 
-renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_2d=1

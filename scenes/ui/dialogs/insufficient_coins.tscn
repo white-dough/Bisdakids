@@ -1,0 +1,139 @@
+[gd_scene load_steps=16 format=3 uid="uid://c8j40idjdbaw2"]
+
+[ext_resource type="Texture2D" uid="uid://smgarqhrhkfc" path="res://assets/textures/ui/store/background.png" id="1_7ko46"]
+[ext_resource type="Script" path="res://scenes/ui/dialogs/store_prompt_dialog.gd" id="1_8limm"]
+[ext_resource type="Texture2D" uid="uid://bb41kkvhhqwho" path="res://assets/textures/ui/icons/levelcompleted_panel.png" id="2_vpqu3"]
+[ext_resource type="Texture2D" uid="uid://di7rfdeexdwbm" path="res://assets/textures/ui/icons/title_lblcontainer.png" id="3_3btv8"]
+[ext_resource type="FontFile" uid="uid://oql8ac4i2mut" path="res://assets/fonts/berlin_sans_fb_demi_bold.ttf" id="4_hjqwo"]
+[ext_resource type="Texture2D" uid="uid://cnc0naclkto26" path="res://assets/textures/ui/buttons/exitmode_btn.png" id="5_fr0cm"]
+[ext_resource type="Texture2D" uid="uid://cnybmkedt2e65" path="res://assets/textures/ui/buttons/exit_pressed_btn.png" id="6_db3ft"]
+[ext_resource type="Texture2D" uid="uid://bosjiv8ppwxhr" path="res://assets/textures/ui/buttons/dili_btn.png" id="7_lclqq"]
+[ext_resource type="Texture2D" uid="uid://1tlvon1yent6" path="res://assets/textures/ui/buttons/dili_pressed_btn.png" id="9_a47bs"]
+[ext_resource type="Texture2D" uid="uid://gm1ms0spigvj" path="res://assets/textures/ui/buttons/buy_btn.png" id="9_vamfd"]
+[ext_resource type="Texture2D" uid="uid://cms6nifwxax70" path="res://assets/textures/ui/buttons/buy_pressed_btn.png" id="11_w5vqg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xgpus"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 13.0
+texture = ExtResource("2_vpqu3")
+
+[sub_resource type="Theme" id="Theme_3kbfr"]
+Panel/styles/panel = SubResource("StyleBoxTexture_xgpus")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g7j00"]
+texture = ExtResource("3_3btv8")
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="Theme" id="Theme_k6w82"]
+Label/styles/normal = SubResource("StyleBoxTexture_g7j00")
+
+[node name="insufficient_coins" type="CanvasLayer"]
+script = ExtResource("1_8limm")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7ko46")
+expand_mode = 1
+
+[node name="ModalPanel2" type="Panel" parent="."]
+custom_minimum_size = Vector2(200, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -154.0
+offset_right = 269.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_3kbfr")
+
+[node name="Title_Container" type="VBoxContainer" parent="ModalPanel2"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -231.0
+offset_top = 48.0
+offset_right = 232.0
+offset_bottom = 148.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="ModalPanel2/Title_Container"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.0
+theme = SubResource("Theme_k6w82")
+theme_override_colors/font_color = Color(0.356863, 0.121569, 0.0313726, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_outline_size = 2
+theme_override_fonts/font = ExtResource("4_hjqwo")
+theme_override_font_sizes/font_size = 26
+text = "Aguy! kuwangan imong kwarta, pag palit una."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CloseBtn" type="TextureButton" parent="ModalPanel2"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.993333
+anchor_top = -0.140984
+anchor_right = 1.17333
+anchor_bottom = 0.190164
+offset_right = -6.10352e-05
+grow_vertical = 2
+texture_normal = ExtResource("5_fr0cm")
+texture_pressed = ExtResource("6_db3ft")
+stretch_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Content_Container" type="HBoxContainer" parent="ModalPanel2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -247.0
+offset_top = -5.5
+offset_right = 253.0
+offset_bottom = 90.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="dili_btn" type="TextureButton" parent="ModalPanel2/Content_Container"]
+layout_mode = 2
+texture_normal = ExtResource("7_lclqq")
+texture_pressed = ExtResource("9_a47bs")
+stretch_mode = 3
+
+[node name="buy_btn" type="TextureButton" parent="ModalPanel2/Content_Container"]
+layout_mode = 2
+texture_normal = ExtResource("9_vamfd")
+texture_pressed = ExtResource("11_w5vqg")
+stretch_mode = 3
+
+[connection signal="pressed" from="ModalPanel2/CloseBtn" to="." method="close"]
+[connection signal="pressed" from="ModalPanel2/Content_Container/dili_btn" to="." method="dismiss"]
+[connection signal="pressed" from="ModalPanel2/Content_Container/buy_btn" to="." method="open_store"]

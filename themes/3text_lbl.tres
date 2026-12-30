@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=2 format=3 uid="uid://crh7hnovly655"]
 
-[ext_resource type="FontFile" uid="uid://cj1ai2aqjg7ro" path="res://themes/assets/MochiyPopOne-Regular.ttf" id="1_x4awo"]
+[ext_resource type="FontFile" uid="uid://cj1ai2aqjg7ro" path="res://assets/fonts/mochiy_pop_one_regular.ttf" id="1_x4awo"]
 
 [resource]
 Label/colors/font_color = Color(0.517647, 0.192157, 0.0666667, 1)

@@ -4,13 +4,13 @@
 Premise: Bisaya young children nowadays are exposed to the various english multimedia entertainment such as Peppa Pig, Cocomelon, and more. Because of this, they are more proficient in the english language rather than their native tongue of bisaya.<br><br>
 
 ## Main Menu
-![Bisdakids Main Menu](Main_ss.png)
+![Bisdakids Main Menu](docs/screenshots/main_menu.png)
 The entire game interface is immersed in Sinugbuanong Binisaya, providing players with an authentic language experience.<br>
 ## Gameplay
-![Bisdakids Main Menu](Gameplay_ss.png)
+![Bisdakids Main Menu](docs/screenshots/gameplay.png)
 Immerse yourself in a vibrant world filled with objects in Bisaya! Each item comes with a word definition and a pronunciation guide, ensuring an enriching learning journey. While the picture above depicts level 1, reaching level milestones like 5 unlocks the unique boss stage, adding a fresh twist to the classic hidden object gameplay.<br>
 ## Daily Task and other features
-![Bisdakids Main Menu](DT_ss.png)
+![Bisdakids Main Menu](docs/screenshots/daily_task.png)
 Daily tasks keep players engaged, giving them a reason to return for more fun and learning. Explore other exciting features like shops, inventory, and stay tuned for more updates!
 <br>
 ## Technology Stack
@@ -27,6 +27,22 @@ Daily tasks keep players engaged, giving them a reason to return for more fun an
   * Home-brewed PHP API (Game to Database communication)
 * Documentation
   * LaTeX <br><br><br>
+
+## Project Structure
+```
+addons/        third-party editor plugins (AdMob, pinch/pan camera)
+assets/        raw assets: audio/{music,sfx,voice_overs}, fonts/, textures/
+autoloads/     global singletons: Game, PhpRequest, Audio, BannerAds, InterstitialAds
+data/          JSON data (word definitions, default daily tasks)
+docs/          README screenshots (ignored by Godot)
+scenes/
+  levels/      common/ (Level, BossLevel, HUD, results), level_1..4/, boss_1/
+  ui/          main_menu, map, settings, account, store, inventory, daily_task, dialogs
+  effects/     reusable particle scenes
+scripts/       reusable classes: components/, data/ (LevelCatalog, ItemCatalog, ScenePaths), ui/ (ModalDialog), utils/
+themes/        Theme / StyleBox resources
+```
+All files and folders use `snake_case`. Scene paths used at runtime live in `ScenePaths` and `LevelCatalog`.<br><br>
 
 ## OUR TEAM
 Dwight Eyac - Project Manager, Technical Manager, Backend Engineer, Database Admin<br>

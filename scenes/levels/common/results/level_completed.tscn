@@ -1,0 +1,215 @@
+[gd_scene load_steps=20 format=3 uid="uid://isaei0k0sfmp"]
+
+[ext_resource type="Script" path="res://scenes/levels/common/results/level_completed.gd" id="1_141ol"]
+[ext_resource type="Texture2D" uid="uid://smgarqhrhkfc" path="res://assets/textures/ui/store/background.png" id="1_v7crd"]
+[ext_resource type="Texture2D" uid="uid://bniq81nyoqm6w" path="res://assets/textures/ui/icons/empty_star_sample.png" id="3_ersfb"]
+[ext_resource type="Texture2D" uid="uid://bb41kkvhhqwho" path="res://assets/textures/ui/icons/levelcompleted_panel.png" id="3_n4i8w"]
+[ext_resource type="Texture2D" uid="uid://di7rfdeexdwbm" path="res://assets/textures/ui/icons/title_lblcontainer.png" id="5_1qr8m"]
+[ext_resource type="FontFile" uid="uid://cj1ai2aqjg7ro" path="res://assets/fonts/mochiy_pop_one_regular.ttf" id="7_wwfku"]
+[ext_resource type="Theme" uid="uid://bukmbrgwy0i5j" path="res://themes/lbl.tres" id="8_6y1ao"]
+[ext_resource type="FontFile" uid="uid://oql8ac4i2mut" path="res://assets/fonts/berlin_sans_fb_demi_bold.ttf" id="8_xulwh"]
+[ext_resource type="Texture2D" uid="uid://dkbyh0u81wv8f" path="res://assets/textures/ui/icons/star_sample_2.png" id="10_rwp65"]
+[ext_resource type="Texture2D" uid="uid://cd7tnnqodns1s" path="res://assets/textures/ui/buttons/next_btn_1.png" id="11_k2exo"]
+[ext_resource type="Texture2D" uid="uid://by5ejy7cw14gc" path="res://assets/textures/ui/buttons/retry_btn_1.png" id="12_ptc0x"]
+[ext_resource type="Texture2D" uid="uid://cklwhmqr81n67" path="res://assets/textures/ui/buttons/map2_btn.png" id="12_t6bf7"]
+[ext_resource type="Texture2D" uid="uid://05wmvf3kuma" path="res://assets/textures/ui/buttons/pressedmap_btn.png" id="13_5uj5s"]
+[ext_resource type="Texture2D" uid="uid://csxtnbelwurbf" path="res://assets/textures/ui/buttons/retry_pressed_btn_2.png" id="14_wf3qv"]
+[ext_resource type="Texture2D" uid="uid://brlg7cy7h71ut" path="res://assets/textures/ui/buttons/next_pressed_btn.png" id="15_1xy1q"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xtok0"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 13.0
+texture = ExtResource("3_n4i8w")
+
+[sub_resource type="Theme" id="Theme_ltiph"]
+Panel/styles/panel = SubResource("StyleBoxTexture_xtok0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aifds"]
+texture = ExtResource("5_1qr8m")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+expand_margin_left = 15.0
+expand_margin_top = 5.0
+expand_margin_right = 15.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="Theme" id="Theme_eqeqb"]
+Label/styles/normal = SubResource("StyleBoxTexture_aifds")
+
+[node name="LevelCompleted" type="CanvasLayer"]
+script = ExtResource("1_141ol")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_v7crd")
+expand_mode = 1
+
+[node name="ModalPanel" type="Panel" parent="."]
+custom_minimum_size = Vector2(200, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -158.0
+offset_right = 300.0
+offset_bottom = 212.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_ltiph")
+
+[node name="StarBar" type="TextureProgressBar" parent="ModalPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -172.5
+offset_top = -138.0
+offset_right = 115.5
+offset_bottom = 11.0
+grow_horizontal = 2
+scale = Vector2(1.2, 1.2)
+max_value = 5000.0
+texture_under = ExtResource("3_ersfb")
+texture_progress = ExtResource("10_rwp65")
+
+[node name="Title_Container" type="VBoxContainer" parent="ModalPanel"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -217.0
+offset_top = 40.0
+offset_right = 217.0
+offset_bottom = 160.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="ModalPanel/Title_Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.0
+theme = SubResource("Theme_eqeqb")
+theme_override_colors/font_color = Color(0.356863, 0.121569, 0.0313726, 1)
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("8_xulwh")
+theme_override_font_sizes/font_size = 43
+text = "Nahuman ang Lebel"
+vertical_alignment = 1
+
+[node name="Content_Container" type="VBoxContainer" parent="ModalPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -211.0
+offset_top = -74.0
+offset_right = 236.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ModalPanel/Content_Container"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 20
+
+[node name="HighscoreTxtLbl" type="Label" parent="ModalPanel/Content_Container/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0.976471, 0.717647, 0.223529, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_wwfku")
+theme_override_font_sizes/font_size = 24
+text = "Kinadak-ang Puntos :"
+
+[node name="HighscoreLbl" type="Label" parent="ModalPanel/Content_Container/HBoxContainer"]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("8_6y1ao")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_xulwh")
+theme_override_font_sizes/font_size = 22
+text = "2345678"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ModalPanel/Content_Container"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ScoreTxtLbl" type="Label" parent="ModalPanel/Content_Container/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.976471, 0.717647, 0.223529, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_wwfku")
+theme_override_font_sizes/font_size = 24
+text = "Imong Puntos :"
+
+[node name="ScoreLbl" type="Label" parent="ModalPanel/Content_Container/HBoxContainer2"]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("8_6y1ao")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_xulwh")
+theme_override_font_sizes/font_size = 22
+text = "2345678"
+
+[node name="Btn_Container" type="HBoxContainer" parent="ModalPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 45
+
+[node name="MapBtn" type="TextureButton" parent="ModalPanel/Btn_Container"]
+layout_mode = 2
+texture_normal = ExtResource("12_t6bf7")
+texture_pressed = ExtResource("13_5uj5s")
+stretch_mode = 3
+
+[node name="NextBtn" type="TextureButton" parent="ModalPanel/Btn_Container"]
+layout_mode = 2
+texture_normal = ExtResource("11_k2exo")
+texture_pressed = ExtResource("15_1xy1q")
+stretch_mode = 3
+
+[node name="PlayagainBtn" type="TextureButton" parent="ModalPanel/Btn_Container"]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("12_ptc0x")
+texture_pressed = ExtResource("14_wf3qv")
+stretch_mode = 3
+
+[connection signal="pressed" from="ModalPanel/Btn_Container/MapBtn" to="." method="_on_map_btn_pressed"]
+[connection signal="pressed" from="ModalPanel/Btn_Container/NextBtn" to="." method="_on_next_btn_pressed"]
+[connection signal="pressed" from="ModalPanel/Btn_Container/PlayagainBtn" to="." method="_on_playagain_btn_pressed"]
